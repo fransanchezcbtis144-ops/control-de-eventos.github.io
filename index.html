@@ -1,0 +1,286 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Event Control</title>
+<style>
+:root {
+    --primary: #0f4c75;
+    --primary-light: #3282b8;
+    --primary-dark: #0a2e4a;
+    --accent: #fb6376;
+    --accent-light: #ff8fab;
+    --success: #06a77d;
+    --success-light: #1abc9c;
+    --danger: #d63031;
+    --text-dark: #1a1a2e;
+    --text-light: #6c757d;
+    --bg-light: #f8f9fa;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 2px 8px rgba(15, 76, 117, 0.08);
+    --shadow-md: 0 4px 16px rgba(15, 76, 117, 0.12);
+    --shadow-lg: 0 12px 32px rgba(15, 76, 117, 0.15);
+    --shadow-xl: 0 20px 48px rgba(15, 76, 117, 0.2);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background-attachment: fixed;
+    margin: 0;
+    padding: 20px;
+    display: flex;
+    align-items: center;
+    justify-content: center;
+    min-height: 100vh;
+    color: var(--text-dark);
+}
+
+.container {
+    text-align: center;
+    background: white;
+    padding: 50px 40px;
+    border-radius: 20px;
+    width: 100%;
+    max-width: 450px;
+    box-shadow: var(--shadow-xl);
+    animation: fadeInScale 0.5s ease-out;
+}
+
+@keyframes fadeInScale {
+    from {
+        opacity: 0;
+        transform: scale(0.95);
+    }
+    to {
+        opacity: 1;
+        transform: scale(1);
+    }
+}
+
+div[style*="text-align:center"] {
+    margin-bottom: 24px;
+    animation: slideDown 0.6s ease-out 0.1s both;
+}
+
+@keyframes slideDown {
+    from {
+        opacity: 0;
+        transform: translateY(-20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+img {
+    width: 220px;
+    height: auto;
+    filter: drop-shadow(0 4px 12px rgba(15, 76, 117, 0.15));
+    transition: transform 0.3s ease;
+}
+
+img:hover {
+    transform: scale(1.05);
+}
+
+h1 {
+    color: var(--primary);
+    margin-bottom: 8px;
+    margin-top: 0;
+    font-size: 32px;
+    font-weight: 700;
+    letter-spacing: -0.5px;
+    animation: slideDown 0.6s ease-out 0.2s both;
+}
+
+p {
+    color: var(--text-light);
+    margin-bottom: 32px;
+    font-size: 16px;
+    line-height: 1.6;
+    animation: slideDown 0.6s ease-out 0.3s both;
+}
+
+/* BOTONES */
+.btn {
+    display: block;
+    margin: 12px auto;
+    padding: 14px 20px;
+    width: 85%;
+    text-decoration: none;
+    border-radius: 10px;
+    color: white;
+    background: var(--primary);
+    font-weight: 600;
+    font-size: 15px;
+    border: none;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 4px 12px rgba(15, 76, 117, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    animation: slideDown 0.6s ease-out both;
+}
+
+.btn:nth-of-type(3) {
+    animation-delay: 0.4s;
+}
+
+.btn:nth-of-type(4) {
+    animation-delay: 0.5s;
+}
+
+.btn:hover {
+    background: var(--primary-light);
+    box-shadow: 0 6px 20px rgba(15, 76, 117, 0.3);
+    transform: translateY(-2px);
+}
+
+.btn:active {
+    transform: translateY(0);
+}
+
+.btn-secondary {
+    background: var(--success);
+    box-shadow: 0 4px 12px rgba(6, 168, 125, 0.2);
+}
+
+.btn-secondary:hover {
+    background: var(--success-light);
+    box-shadow: 0 6px 20px rgba(6, 168, 125, 0.3);
+}
+
+/* REDES SOCIALES */
+.redes {
+    text-align: center;
+    margin-top: 40px;
+    padding-top: 32px;
+    border-top: 2px solid var(--border-color);
+    animation: slideDown 0.6s ease-out 0.6s both;
+}
+
+.redes p {
+    margin-bottom: 16px;
+    font-weight: 600;
+    color: var(--primary);
+    text-transform: uppercase;
+    font-size: 12px;
+    letter-spacing: 1px;
+}
+
+.redes a {
+    display: inline-block;
+    margin: 6px;
+    padding: 10px 16px;
+    border-radius: 10px;
+    text-decoration: none;
+    color: white;
+    font-weight: 600;
+    font-size: 13px;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(0, 0, 0, 0.15);
+    text-transform: uppercase;
+    letter-spacing: 0.3px;
+}
+
+.redes a:hover {
+    transform: translateY(-2px);
+    box-shadow: 0 4px 16px rgba(0, 0, 0, 0.25);
+}
+
+/* Colores por red */
+.facebook {
+    background: #1877f2;
+}
+
+.facebook:hover {
+    background: #166fe5;
+}
+
+.instagram {
+    background: linear-gradient(135deg, #667eea 0%, #764ba2 25%, #f093fb 50%, #4facfe 100%);
+}
+
+.instagram:hover {
+    filter: brightness(1.1);
+}
+
+.whatsapp {
+    background: #25d366;
+}
+
+.whatsapp:hover {
+    background: #20ba5a;
+}
+
+/* Responsive */
+@media (max-width: 480px) {
+    .container {
+        padding: 40px 25px;
+        border-radius: 16px;
+    }
+
+    h1 {
+        font-size: 26px;
+    }
+
+    p {
+        font-size: 14px;
+        margin-bottom: 24px;
+    }
+
+    img {
+        width: 180px;
+    }
+
+    .btn {
+        padding: 12px 16px;
+        font-size: 14px;
+        width: 90%;
+    }
+
+    .redes {
+        margin-top: 32px;
+        padding-top: 24px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<div style="text-align:center;">
+    <img src="logo.png" alt="Event Control Logo">
+</div>
+
+<h1>Event Control</h1>
+
+<p>Gestiona tus eventos de forma fácil y rápida</p>
+
+<a class="btn btn-secondary" href="crear_cuenta_evento.html">
+    Crear cuenta y evento
+</a>
+
+<a class="btn" href="login.html">
+    Iniciar sesión
+</a>
+
+<div class="redes">
+    <p>Síguenos</p>
+    <a href="https://www.facebook.com/?locale=es_LA" class="facebook" target="_blank">Facebook</a>
+    <a href="https://www.instagram.com/?locale=es_LA" class="instagram" target="_blank">Instagram</a>
+    <a href="https://www.whatsapp.com/?locale=es_LA" class="whatsapp" target="_blank">WhatsApp</a>
+</div>
+
+</div>
+
+</body>
+</html>

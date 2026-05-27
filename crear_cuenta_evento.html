@@ -1,0 +1,268 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Crear cuenta y evento</title>
+<style>
+:root {
+    --primary: #0f4c75;
+    --primary-light: #3282b8;
+    --primary-dark: #0a2e4a;
+    --accent: #fb6376;
+    --accent-light: #ff8fab;
+    --success: #06a77d;
+    --danger: #d63031;
+    --text-dark: #1a1a2e;
+    --text-light: #6c757d;
+    --bg-light: #f8f9fa;
+    --border-color: #e5e7eb;
+    --shadow-sm: 0 2px 8px rgba(15, 76, 117, 0.08);
+    --shadow-md: 0 4px 16px rgba(15, 76, 117, 0.12);
+    --shadow-lg: 0 12px 32px rgba(15, 76, 117, 0.15);
+}
+
+* {
+    box-sizing: border-box;
+}
+
+body {
+    font-family: 'Segoe UI', 'Roboto', -apple-system, BlinkMacSystemFont, sans-serif;
+    background: linear-gradient(135deg, #f5f7fa 0%, #c3cfe2 100%);
+    background-attachment: fixed;
+    margin: 0;
+    padding: 20px;
+    color: var(--text-dark);
+    min-height: 100vh;
+}
+
+.container {
+    width: 100%;
+    max-width: 500px;
+    margin: 40px auto;
+    background: white;
+    padding: 40px;
+    border-radius: 16px;
+    box-shadow: var(--shadow-lg);
+    animation: slideUp 0.4s ease-out;
+}
+
+@keyframes slideUp {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+h2 {
+    text-align: center;
+    color: var(--primary);
+    font-size: 26px;
+    font-weight: 700;
+    margin-bottom: 8px;
+    margin-top: 0;
+    letter-spacing: -0.5px;
+}
+
+h3 {
+    margin-top: 28px;
+    margin-bottom: 16px;
+    color: var(--primary);
+    font-size: 14px;
+    font-weight: 600;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    padding-bottom: 8px;
+    border-bottom: 2px solid var(--border-color);
+}
+
+h3:first-of-type {
+    margin-top: 0;
+}
+
+/* FORMULARIO */
+form {
+    display: flex;
+    flex-direction: column;
+    gap: 14px;
+}
+
+input,
+label {
+    font-family: inherit;
+    color: var(--text-dark);
+}
+
+label {
+    font-weight: 500;
+    font-size: 12px;
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    color: var(--primary);
+    margin-bottom: 4px;
+    display: block;
+    margin-top: 2px;
+}
+
+input {
+    width: 100%;
+    padding: 12px 14px;
+    border: 1.5px solid var(--border-color);
+    border-radius: 8px;
+    font-size: 14px;
+    transition: all 0.3s ease;
+    background: var(--bg-light);
+}
+
+input:focus {
+    outline: none;
+    border-color: var(--primary);
+    background: white;
+    box-shadow: 0 0 0 3px rgba(15, 76, 117, 0.1);
+}
+
+input::placeholder {
+    color: #aaa;
+}
+
+input[type="date"] {
+    background-image: none;
+}
+
+input[type="date"]:focus {
+    background: white;
+}
+
+/* BOTONES */
+button {
+    background: var(--primary);
+    color: white;
+    padding: 12px 16px;
+    border: none;
+    border-radius: 8px;
+    width: 100%;
+    border-radius: 8px;
+    font-weight: 600;
+    font-size: 14px;
+    cursor: pointer;
+    transition: all 0.3s ease;
+    box-shadow: 0 2px 8px rgba(15, 76, 117, 0.2);
+    text-transform: uppercase;
+    letter-spacing: 0.5px;
+    margin-top: 8px;
+}
+
+button:hover {
+    background: var(--primary-light);
+    box-shadow: 0 4px 16px rgba(15, 76, 117, 0.3);
+    transform: translateY(-2px);
+}
+
+button:active {
+    transform: translateY(0);
+}
+
+/* ENLACES */
+.link {
+    text-align: center;
+    margin-top: 32px;
+    padding-top: 24px;
+    border-top: 1.5px solid var(--border-color);
+}
+
+.link p {
+    color: var(--text-light);
+    font-size: 14px;
+    margin: 0 0 8px 0;
+}
+
+a {
+    text-decoration: none;
+    color: var(--primary);
+    font-weight: 600;
+    transition: all 0.3s ease;
+    padding: 4px 8px;
+    border-radius: 4px;
+}
+
+a:hover {
+    color: var(--primary-light);
+    background: var(--bg-light);
+}
+
+/* Responsive */
+@media (max-width: 600px) {
+    .container {
+        width: 95%;
+        padding: 30px 20px;
+    }
+
+    h2 {
+        font-size: 22px;
+    }
+
+    h3 {
+        font-size: 13px;
+        margin-top: 24px;
+    }
+
+    input {
+        padding: 11px 12px;
+        font-size: 16px;
+    }
+
+    button {
+        padding: 11px 14px;
+        font-size: 13px;
+    }
+}
+</style>
+</head>
+<body>
+
+<div class="container">
+
+<h2>Event Control</h2>
+
+<form action="registro_evento.php" method="POST">
+
+<!-- 🔐 DATOS DEL USUARIO -->
+<h3>Crear cuenta</h3>
+
+<input type="text" name="nombre_usuario" placeholder="Nombre completo" required>
+
+<input type="email" name="correo" placeholder="Correo electrónico" required>
+
+<input type="password" name="contraseña" placeholder="Contraseña" required>
+
+<!-- 🎉 DATOS DEL EVENTO -->
+<h3>Crear tu primer evento</h3>
+
+<input type="text" name="nombre_evento" placeholder="Nombre del evento" required>
+
+<input type="date" name="fecha" required>
+
+<input type="text" name="lugar" placeholder="Nombre del lugar" required>
+
+<input type="text" name="descripcion" placeholder="Descripción del evento" required>
+
+<label for="ubicacion">Ubicación exacta</label>
+<input type="text" id="ubicacion" name="ubicacion" placeholder="Ej: Calle, número, ciudad" required>
+
+<button type="submit">Crear cuenta y evento</button>
+
+</form>
+
+<div class="link">
+<p>¿Ya tienes cuenta?</p>
+<a href="login.html">Iniciar sesión</a>
+</div>
+
+</div>
+
+</body>
+</html>
